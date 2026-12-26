@@ -181,29 +181,30 @@
             >
               <div class="module__body">
                 <header class="module__header" data-readout>
-                  <h3 class="module__title" id="proj1-title">ASIP — Smart Medical Assistant</h3>
-                  <span class="module__badge module__badge--accent">Healthcare</span>
+                  <h3 class="module__title" id="proj1-title">SHECC — Digital Chess Twin</h3>
+                  <span class="module__badge module__badge--accent">Flagship</span>
                 </header>
 
                 <p data-readout>
-                  A voice-first web application designed to help frontline health workers identify medicines without needing to read or type complex pharmaceutical names. Captures medicine labels via device camera, runs on-device OCR with Tesseract.js, cross-references against a local medicine database using fuzzy matching, and verbally communicates dosage and safety warnings aloud.
+                  End-to-end chess platform built around a custom C++20 bitboard UCI engine calibrated on real Chess.com and Lichess games. Ships as a standalone Windows Desktop Studio (Shecc.exe), an Android app (Flutter) with online 1v1 and live spectatorship, and a containerized FastAPI + WebSocket backend with automated CI and versioned releases.
                 </p>
 
                 <ul class="module__tags" role="list" data-readout aria-label="Technologies used">
-                  <li class="tag">JavaScript</li>
-                  <li class="tag">HTML5</li>
-                  <li class="tag">Tesseract.js OCR</li>
-                  <li class="tag">Web Speech API</li>
+                  <li class="tag">C++20</li>
+                  <li class="tag">Python</li>
+                  <li class="tag">FastAPI</li>
+                  <li class="tag">Flutter</li>
+                  <li class="tag">WebSockets</li>
                 </ul>
 
                 <dl class="module__meta-row" data-readout>
                   <div class="meta-pair">
                     <dt>Status</dt>
-                    <dd class="text-status">Active</dd>
+                    <dd class="text-status">Released (v3.2.0)</dd>
                   </div>
                   <div class="meta-pair">
-                    <dt>Execution</dt>
-                    <dd>Client-Side (Zero Server)</dd>
+                    <dt>CI</dt>
+                    <dd>Passing (Perft + pytest)</dd>
                   </div>
                   <div class="meta-pair">
                     <dt>Role</dt>
@@ -212,69 +213,60 @@
                 </dl>
 
                 <div class="module__links" data-readout>
-                  <a class="module__link" href="https://github.com/hegdepratham/scan_read_medapp" target="_blank" rel="noopener noreferrer" aria-label="View ASIP Smart Medical Assistant repository on GitHub (opens in new tab)">GitHub</a>
-                  <a class="module__link" href="https://hegdepratham.github.io/asip_web_prototype_1/" target="_blank" rel="noopener noreferrer" aria-label="View live prototype of ASIP Smart Medical Assistant (opens in new tab)">Live prototype</a>
+                  <a class="module__link" href="https://github.com/hegdepratham/SHECC" target="_blank" rel="noopener noreferrer" aria-label="View SHECC repository on GitHub (opens in new tab)">GitHub</a>
+                  <a class="module__link" href="https://github.com/hegdepratham/SHECC/releases" target="_blank" rel="noopener noreferrer" aria-label="View SHECC releases on GitHub (opens in new tab)">Releases</a>
                 </div>
               </div>
 
-              <!-- Vector Pipeline Schematic -->
+              <!-- Vector Architecture Schematic -->
               <div class="img-slot" aria-hidden="true" data-readout>
                 <svg viewBox="0 0 640 360" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                   <defs>
-                    <linearGradient id="asip-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <linearGradient id="shecc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stop-color="#0E1013"/>
                       <stop offset="100%" stop-color="#14171C"/>
                     </linearGradient>
                   </defs>
-                  <rect width="640" height="360" fill="url(#asip-grad)"/>
+                  <rect width="640" height="360" fill="url(#shecc-grad)"/>
                   <rect x="24" y="24" width="592" height="312" rx="6" fill="none" stroke="#2A2D33" stroke-width="1.5"/>
-                  
+
                   <line x1="24" y1="64" x2="616" y2="64" stroke="#2A2D33" stroke-width="1"/>
                   <circle cx="48" cy="44" r="5" fill="#FF8A3D"/>
                   <circle cx="64" cy="44" r="5" fill="#5B6FFF"/>
-                  <text x="86" y="48" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="600" fill="#F5F3EE">PIPELINE // OCR SCANNING &rarr; SPEECH SYNTHESIS</text>
-                  <text x="590" y="48" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="500" fill="#5B6FFF" text-anchor="end">ON-DEVICE</text>
-                  
-                  <!-- Step 1 -->
+                  <text x="86" y="48" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="600" fill="#F5F3EE">SHECC // ENGINE &rarr; STUDIO &rarr; ONLINE ARENA</text>
+                  <text x="590" y="48" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="500" fill="#5B6FFF" text-anchor="end">v3.2.0</text>
+
                   <g transform="translate(56, 96)">
                     <rect width="144" height="190" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1.5"/>
-                    <rect x="20" y="22" width="104" height="72" rx="3" fill="#14171C" stroke="#5B6FFF" stroke-width="1" stroke-dasharray="3 3"/>
-                    <circle cx="72" cy="58" r="14" fill="none" stroke="#5B6FFF" stroke-width="1.5"/>
-                    <line x1="72" y1="36" x2="72" y2="80" stroke="#5B6FFF" stroke-width="1"/>
-                    <line x1="50" y1="58" x2="94" y2="58" stroke="#5B6FFF" stroke-width="1"/>
-                    <text x="72" y="122" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#F5F3EE" text-anchor="middle">1. Optical Scan</text>
-                    <text x="72" y="142" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD" text-anchor="middle">Tesseract.js OCR</text>
-                    <text x="72" y="160" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="500" fill="#5B6FFF" text-anchor="middle">Camera Feed</text>
+                    <rect x="20" y="22" width="104" height="72" rx="3" fill="#14171C" stroke="#5B6FFF" stroke-width="1"/>
+                    <text x="72" y="64" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700" fill="#5B6FFF" text-anchor="middle">C++20</text>
+                    <text x="72" y="122" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#F5F3EE" text-anchor="middle">1. Bitboard Engine</text>
+                    <text x="72" y="142" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD" text-anchor="middle">UCI + Multi-PV</text>
+                    <text x="72" y="160" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="500" fill="#5B6FFF" text-anchor="middle">14/14 Perft Pass</text>
                   </g>
-                  
+
                   <path d="M 216 191 L 244 191" stroke="#5B6FFF" stroke-width="2" stroke-linecap="round"/>
                   <polygon points="248,191 240,187 240,195" fill="#5B6FFF"/>
-                  
-                  <!-- Step 2 -->
+
                   <g transform="translate(248, 96)">
                     <rect width="144" height="190" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1.5"/>
                     <rect x="20" y="22" width="104" height="72" rx="3" fill="#14171C" stroke="#2A2D33" stroke-width="1"/>
-                    <line x1="36" y1="44" x2="108" y2="44" stroke="#FF8A3D" stroke-width="2"/>
-                    <line x1="36" y1="58" x2="96" y2="58" stroke="#5B6FFF" stroke-width="2"/>
-                    <line x1="36" y1="72" x2="80" y2="72" stroke="#2A2D33" stroke-width="2"/>
-                    <text x="72" y="122" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#F5F3EE" text-anchor="middle">2. Drug Match</text>
-                    <text x="72" y="142" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD" text-anchor="middle">Fuzzy Matching</text>
-                    <text x="72" y="160" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="500" fill="#FF8A3D" text-anchor="middle">Local Dataset</text>
+                    <text x="72" y="64" font-family="'Space Grotesk', sans-serif" font-size="20" font-weight="700" fill="#FF8A3D" text-anchor="middle">ptm</text>
+                    <text x="72" y="122" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#F5F3EE" text-anchor="middle">2. Twin Model</text>
+                    <text x="72" y="142" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD" text-anchor="middle">PGN + Style Policy</text>
+                    <text x="72" y="160" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="500" fill="#FF8A3D" text-anchor="middle">Shecc.exe Studio</text>
                   </g>
-                  
+
                   <path d="M 408 191 L 436 191" stroke="#5B6FFF" stroke-width="2" stroke-linecap="round"/>
                   <polygon points="440,191 432,187 432,195" fill="#5B6FFF"/>
-                  
-                  <!-- Step 3 -->
+
                   <g transform="translate(440, 96)">
                     <rect width="144" height="190" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1.5"/>
                     <rect x="20" y="22" width="104" height="72" rx="3" fill="#14171C" stroke="#2A2D33" stroke-width="1"/>
-                    <path d="M 48 58 L 58 58 L 70 46 L 70 70 L 58 58 Z" fill="#5B6FFF"/>
-                    <path d="M 76 51 Q 84 58 76 65" fill="none" stroke="#FF8A3D" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M 84 44 Q 96 58 84 72" fill="none" stroke="#5B6FFF" stroke-width="2" stroke-linecap="round"/>
-                    <text x="72" y="122" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#F5F3EE" text-anchor="middle">3. Voice Output</text>
-                    <text x="72" y="142" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD" text-anchor="middle">Web Speech API</text>
-                    <text x="72" y="160" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="500" fill="#5B6FFF" text-anchor="middle">Dosage &amp; Safety</text>
+                    <text x="72" y="64" font-family="'Space Grotesk', sans-serif" font-size="18" font-weight="700" fill="#5B6FFF" text-anchor="middle">1v1 WS</text>
+                    <text x="72" y="122" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#F5F3EE" text-anchor="middle">3. Mobile Arena</text>
+                    <text x="72" y="142" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD" text-anchor="middle">Flutter + FastAPI</text>
+                    <text x="72" y="160" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="500" fill="#5B6FFF" text-anchor="middle">APK + Docker</text>
                   </g>
                 </svg>
               </div>
@@ -287,84 +279,71 @@
               aria-labelledby="proj2-title"
             >
               <header class="module__header" data-readout>
-                <h3 class="module__title" id="proj2-title">TH9 Clan Tracker</h3>
+                <h3 class="module__title" id="proj2-title">SupplyGuard AI</h3>
                 <span class="module__badge module__badge--status">Full Stack</span>
               </header>
 
               <p data-readout>
-                A web application for tracking Clash of Clans Town Hall 9 clan visits. Supports bulk CSV and pipe-delimited list imports with preview and duplicate detection, interactive visit tracking with 5-second undo, search and status filtering, single-user session authentication with bcrypt hashing, and PWA capabilities backed by 57 automated smoke tests.
+                Full-stack supplier onboarding and risk assessment platform combining a deterministic scoring engine with grounded Gemini AI explanations and automatic rules fallback. Includes document uploads, extraction checks, role-based review workflows, audit logs, SQLite WAL storage, and automated unit/API test suites.
               </p>
 
               <ul class="module__tags" role="list" data-readout aria-label="Technologies used">
-                <li class="tag">React 18</li>
-                <li class="tag">Vite</li>
-                <li class="tag">Express 4</li>
-                <li class="tag">PostgreSQL (Neon)</li>
-                <li class="tag">PWA</li>
+                <li class="tag">React</li>
+                <li class="tag">Express</li>
+                <li class="tag">SQLite</li>
+                <li class="tag">Gemini AI</li>
+                <li class="tag">Node Tests</li>
               </ul>
 
               <!-- Vector Architecture Schematic -->
               <div class="img-slot module__img" data-readout style="aspect-ratio: 4/5; margin-block: var(--space-l);" aria-hidden="true">
                 <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                   <defs>
-                    <linearGradient id="th9-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <linearGradient id="sg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stop-color="#0E1013"/>
                       <stop offset="100%" stop-color="#14171C"/>
                     </linearGradient>
                   </defs>
-                  <rect width="400" height="500" fill="url(#th9-grad)"/>
+                  <rect width="400" height="500" fill="url(#sg-grad)"/>
                   <rect x="20" y="20" width="360" height="460" rx="6" fill="none" stroke="#2A2D33" stroke-width="1.5"/>
-                  
+
                   <line x1="20" y1="60" x2="380" y2="60" stroke="#2A2D33" stroke-width="1"/>
-                  <text x="36" y="44" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F5F3EE">TH9 TRACKER // SYSTEM STACK</text>
-                  <text x="364" y="44" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="500" fill="#FF8A3D" text-anchor="end">57 TESTS PASS</text>
-                  
-                  <!-- Progression preview -->
-                  <g transform="translate(36, 76)">
-                    <rect width="328" height="90" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1"/>
-                    <text x="16" y="26" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="500" fill="#9BA1AD">VISIT PROGRESSION &middot; ~80 CLANS</text>
-                    <rect x="16" y="38" width="296" height="10" rx="5" fill="#1E2228"/>
-                    <rect x="16" y="38" width="185" height="10" rx="5" fill="#5B6FFF"/>
-                    <text x="16" y="72" font-family="'Space Grotesk', sans-serif" font-size="18" font-weight="700" fill="#F5F3EE">62%</text>
-                    <text x="64" y="72" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">50 Visited &middot; 30 Remaining</text>
+                  <text x="36" y="44" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F5F3EE">SUPPLYGUARD // RISK ENGINE</text>
+                  <text x="364" y="44" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="500" fill="#FF8A3D" text-anchor="end">FULL STACK</text>
+
+                  <g transform="translate(36, 80)">
+                    <rect width="328" height="72" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1"/>
+                    <circle cx="24" cy="36" r="6" fill="#5B6FFF"/>
+                    <text x="42" y="32" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F5F3EE">Decision Center UI</text>
+                    <text x="42" y="50" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">React &middot; Document Upload &middot; Audit Log</text>
                   </g>
-                  
-                  <!-- Layer 1: Client -->
-                  <g transform="translate(36, 182)">
-                    <rect width="328" height="52" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1"/>
-                    <circle cx="24" cy="26" r="6" fill="#5B6FFF"/>
-                    <text x="42" y="24" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F5F3EE">SPA Client</text>
-                    <text x="42" y="40" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">React 18 &middot; Vite &middot; Service Worker (PWA)</text>
+
+                  <g transform="translate(36, 168)">
+                    <rect width="328" height="72" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1"/>
+                    <circle cx="24" cy="36" r="6" fill="#FF8A3D"/>
+                    <text x="42" y="32" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F5F3EE">Deterministic Risk Engine</text>
+                    <text x="42" y="50" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">Weighted Scoring &middot; Policy Overrides</text>
                   </g>
-                  
-                  <!-- Layer 2: API -->
-                  <g transform="translate(36, 246)">
-                    <rect width="328" height="52" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1"/>
-                    <circle cx="24" cy="26" r="6" fill="#FF8A3D"/>
-                    <text x="42" y="24" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F5F3EE">Express 4 API</text>
-                    <text x="42" y="40" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">Bcrypt &middot; Session Cookies &middot; Rate Limiting</text>
+
+                  <g transform="translate(36, 256)">
+                    <rect width="328" height="72" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1"/>
+                    <circle cx="24" cy="36" r="6" fill="#5B6FFF"/>
+                    <text x="42" y="32" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F5F3EE">Grounded AI Layer</text>
+                    <text x="42" y="50" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">Gemini 2.5 Flash + Rules Fallback</text>
                   </g>
-                  
-                  <!-- Layer 3: Database -->
-                  <g transform="translate(36, 310)">
-                    <rect width="328" height="52" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-width="1"/>
-                    <circle cx="24" cy="26" r="6" fill="#5B6FFF"/>
-                    <text x="42" y="24" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F5F3EE">PostgreSQL (Neon)</text>
-                    <text x="42" y="40" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">Parameterized Queries &middot; 3 Tables</text>
-                  </g>
-                  
-                  <!-- Feature list -->
-                  <g transform="translate(36, 378)">
-                    <rect width="328" height="78" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-dasharray="2 4"/>
-                    <text x="16" y="26" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600" fill="#5B6FFF">&gt; VERIFIED CAPABILITIES</text>
-                    <text x="16" y="46" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">&bull; CSV/Pipe Import with duplicate checking</text>
-                    <text x="16" y="64" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">&bull; 5-second undo &middot; Search &middot; CSV Export</text>
+
+                  <g transform="translate(36, 344)">
+                    <rect width="328" height="108" rx="4" fill="#0E1013" stroke="#2A2D33" stroke-dasharray="2 4"/>
+                    <text x="16" y="28" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600" fill="#5B6FFF">&gt; CORE CAPABILITIES</text>
+                    <text x="16" y="50" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">&bull; PDF signature &amp; expiry validation</text>
+                    <text x="16" y="70" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">&bull; JWT RBAC (Admin / Manager)</text>
+                    <text x="16" y="90" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="400" fill="#9BA1AD">&bull; SQLite WAL + API/service test suites</text>
                   </g>
                 </svg>
               </div>
 
               <div class="module__links" data-readout>
-                <a class="module__link" href="https://github.com/hegdepratham/th9-clan-tracker" target="_blank" rel="noopener noreferrer" aria-label="View TH9 Clan Tracker repository on GitHub (opens in new tab)">GitHub</a>
+                <a class="module__link" href="https://github.com/hegdepratham/supplyguard-ai" target="_blank" rel="noopener noreferrer" aria-label="View SupplyGuard AI repository on GitHub (opens in new tab)">GitHub</a>
               </div>
             </article>
 
